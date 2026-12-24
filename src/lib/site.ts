@@ -21,7 +21,7 @@ export const siteConfig = {
 url:
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
   (process.env.NODE_ENV === "production"
-    ? "https://afrah-create.nesiya.online"
+    ? "https://awongo.nesiya.online"
     : "http://localhost:3000"),
   locale: "en_US",
   /** Twitter/X handle without @ — leave empty to omit creator tag */
