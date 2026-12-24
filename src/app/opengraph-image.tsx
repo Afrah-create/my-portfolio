@@ -9,17 +9,12 @@ export const contentType = "image/png";
 
 async function getProfileDataUrl(): Promise<string | null> {
   try {
-    const filePath = join(
-      process.cwd(),
-      "public",
-      siteConfig.profileImagePath
+    const buffer = await readFile(
+      join(process.cwd(), "public", "profile-og.jpg")
     );
-    const buffer = await readFile(filePath);
-    const mime = siteConfig.profileImagePath.endsWith(".png")
-      ? "image/png"
-      : "image/jpeg";
-    return `data:${mime};base64,${buffer.toString("base64")}`;
-  } catch {
+    return `data:image/jpeg;base64,${buffer.toString("base64")}`;
+  } catch (error) {
+    console.error("OG profile image failed:", error);
     return null;
   }
 }
