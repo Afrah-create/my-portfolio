@@ -18,11 +18,11 @@ export const siteConfig = {
   },
   profileImagePath: "profile.jpeg",
   /** Resolved base URL for metadataBase, sitemap, and OG absolute URLs */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000"),
+url:
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  (process.env.NODE_ENV === "production"
+    ? "https://afrah-create.nesiya.online"
+    : "http://localhost:3000"),
   locale: "en_US",
   /** Twitter/X handle without @ — leave empty to omit creator tag */
   twitterHandle: "",
